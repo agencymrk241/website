@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MRK Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-dark: #9A7430;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --dark2: #1A1A1A;
+    --dark3: #222222;
+    --white: #F5F0E8;
+    --text: #D4C9B0;
+    --accent: #FF6B35;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Nunito', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 60px;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-logo {
+    width: 42px; height: 42px;
+  }
+
+  .nav-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: var(--gold);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text);
+    text-decoration: none;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 2px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ── HERO SECTION ── */
+  #home {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 100px 40px 60px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,168,76,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 80% 80%, rgba(255,107,53,0.05) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* BIG SVG LOGO */
+  .hero-logo-wrap {
+    position: relative;
+    margin-bottom: 36px;
+    animation: floatUp 1s ease-out both;
+  }
+
+  .hero-logo {
+    width: 160px; height: 160px;
+    filter: drop-shadow(0 0 40px rgba(201,168,76,0.5));
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { filter: drop-shadow(0 0 30px rgba(201,168,76,0.4)); }
+    50% { filter: drop-shadow(0 0 60px rgba(201,168,76,0.8)); }
+  }
+
+  @keyframes floatUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 10vw, 120px);
+    letter-spacing: 12px;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: floatUp 1s 0.2s ease-out both;
+    position: relative;
+  }
+
+  .hero-subtitle {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-top: 12px;
+    animation: floatUp 1s 0.4s ease-out both;
+  }
+
+  .hero-tagline {
+    margin-top: 32px;
+    font-size: 16px;
+    color: rgba(212,201,176,0.7);
+    max-width: 500px;
+    line-height: 1.8;
+    animation: floatUp 1s 0.6s ease-out both;
+  }
+
+  .hero-cta {
+    margin-top: 48px;
+    display: flex;
+    gap: 20px;
+    animation: floatUp 1s 0.8s ease-out both;
+  }
+
+  .btn-primary {
+    padding: 14px 40px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--black);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    transition: all 0.3s;
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(201,168,76,0.4);
+  }
+
+  .btn-outline {
+    padding: 14px 40px;
+    background: transparent;
+    color: var(--gold);
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--gold);
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    transition: all 0.3s;
+  }
+
+  .btn-outline:hover {
+    background: rgba(201,168,76,0.1);
+    transform: translateY(-2px);
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(201,168,76,0.5);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  /* ── SECTION BASE ── */
+  section {
+    padding: 100px 60px;
+    position: relative;
+  }
+
+  .section-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 5vw, 64px);
+    letter-spacing: 4px;
+    line-height: 1.1;
+    color: var(--white);
+  }
+
+  .section-title span { color: var(--gold); }
+
+  .section-divider {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 20px 0 40px;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--dark);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .about-text p {
+    color: var(--text);
+    line-height: 1.9;
+    margin-bottom: 20px;
+    font-size: 15px;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .stat-card {
+    padding: 28px 24px;
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-left: 3px solid var(--gold);
+    transition: transform 0.3s;
+  }
+
+  .stat-card:hover { transform: translateY(-4px); }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-top: 6px;
+  }
+
+  /* ── SERVICES ── */
+  #services {
+    background: var(--black);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .service-card {
+    padding: 40px 32px;
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.1);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+    cursor: default;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--accent));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  .service-card:hover {
+    border-color: rgba(201,168,76,0.3);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    color: rgba(201,168,76,0.12);
+    line-height: 1;
+    position: absolute;
+    top: 16px; right: 20px;
+  }
+
+  .service-icon {
+    font-size: 36px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .service-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .service-desc {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--dark);
+  }
+
+  .contact-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+
+  .contact-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .contact-icon {
+    width: 52px; height: 52px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .contact-detail-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .contact-detail-value {
+    color: var(--white);
+    font-size: 16px;
+  }
+
+  .contact-detail-value a {
+    color: var(--white);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .contact-detail-value a:hover { color: var(--gold); }
+
+  /* ── FAQ ── */
+  .faq-section { margin-top: 0; }
+
+  .faq-item {
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    overflow: hidden;
+  }
+
+  .faq-question {
+    width: 100%;
+    padding: 22px 0;
+    background: none;
+    border: none;
+    color: var(--white);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: color 0.3s;
+  }
+
+  .faq-question:hover { color: var(--gold); }
+
+  .faq-toggle {
+    font-size: 22px;
+    color: var(--gold);
+    transition: transform 0.3s;
+    line-height: 1;
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .faq-answer.open {
+    max-height: 300px;
+    padding-bottom: 20px;
+  }
+
+  .faq-toggle.open { transform: rotate(45deg); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 40px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .footer-copy {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: rgba(201,168,76,0.5);
+  }
+
+  .footer-nav {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .footer-nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .footer-nav a:hover { color: var(--gold); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 14px 24px; }
+    section { padding: 70px 24px; }
+    .about-grid, .contact-wrap { grid-template-columns: 1fr; gap: 48px; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; gap: 24px; text-align: center; }
+    .footer-nav { flex-wrap: wrap; justify-content: center; }
+    .nav-links { gap: 20px; }
+  }
+
+  @media (max-width: 600px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .hero-cta { flex-direction: column; align-items: center; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav>
+  <a class="nav-brand" href="#home">
+    <svg class="nav-logo" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#E8C96A"/>
+          <stop offset="100%" stop-color="#9A7430"/>
+        </linearGradient>
+      </defs>
+      <polygon points="40,4 76,14 76,66 40,76 4,66 4,14" fill="none" stroke="url(#g1)" stroke-width="2.5"/>
+      <polygon points="40,12 68,20 68,60 40,68 12,60 12,20" fill="rgba(201,168,76,0.08)"/>
+      <text x="40" y="52" font-family="'Bebas Neue', sans-serif" font-size="28" fill="url(#g1)" text-anchor="middle" letter-spacing="2">MRK</text>
+    </svg>
+    <span class="nav-name">MRK Agency</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-logo-wrap">
+    <svg class="hero-logo" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="heroG" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#E8C96A"/>
+          <stop offset="50%" stop-color="#C9A84C"/>
+          <stop offset="100%" stop-color="#9A7430"/>
+        </linearGradient>
+        <linearGradient id="heroG2" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FF6B35"/>
+          <stop offset="100%" stop-color="#C9A84C"/>
+        </linearGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <!-- Outer ring -->
+      <circle cx="80" cy="80" r="74" fill="none" stroke="url(#heroG)" stroke-width="2" opacity="0.6"/>
+      <!-- Middle hexagon -->
+      <polygon points="80,10 142,45 142,115 80,150 18,115 18,45" fill="rgba(201,168,76,0.06)" stroke="url(#heroG)" stroke-width="2"/>
+      <!-- Inner accent -->
+      <polygon points="80,26 126,52 126,108 80,134 34,108 34,52" fill="rgba(201,168,76,0.04)" stroke="url(#heroG2)" stroke-width="1" opacity="0.5"/>
+      <!-- MRK Letters -->
+      <text x="80" y="100" font-family="'Bebas Neue', sans-serif" font-size="52" fill="url(#heroG)" text-anchor="middle" letter-spacing="4" filter="url(#glow)">MRK</text>
+      <!-- Corner dots -->
+      <circle cx="80" cy="10" r="4" fill="url(#heroG)"/>
+      <circle cx="142" cy="45" r="4" fill="url(#heroG)"/>
+      <circle cx="142" cy="115" r="4" fill="url(#heroG)"/>
+      <circle cx="80" cy="150" r="4" fill="url(#heroG)"/>
+      <circle cx="18" cy="115" r="4" fill="url(#heroG)"/>
+      <circle cx="18" cy="45" r="4" fill="url(#heroG)"/>
+    </svg>
+  </div>
+
+  <div style="position:relative; z-index:1; text-align:center;">
+    <div class="hero-title">MRK Agency</div>
+    <div class="hero-subtitle">Your Trusted Delivery Partner</div>
+    <p class="hero-tagline">Delivering excellence across 14 districts — fast, reliable, and always on time. 24 hours a day, 7 days a week.</p>
+    <div class="hero-cta">
+      <a href="#services" class="btn-primary">Our Services</a>
+      <a href="#contact" class="btn-outline">Contact Us</a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <div class="section-label">Who We Are</div>
+      <h2 class="section-title">Built on <span>Trust</span> &amp; Speed</h2>
+      <div class="section-divider"></div>
+      <p>MRK Agency is a comprehensive logistics and delivery service provider operating across Tamil Nadu. We specialize in providing fast, reliable, and affordable delivery solutions for individuals and businesses alike.</p>
+      <p>From daily collections to courier services, our dedicated team ensures every package reaches its destination safely and on time — 24 hours a day, every day of the year.</p>
+      <a href="#services" class="btn-primary" style="display:inline-block; margin-top:12px;">Explore Services</a>
+    </div>
+    <div class="about-stats reveal">
+      <div class="stat-card">
+        <div class="stat-num">14</div>
+        <div class="stat-label">Districts Covered</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Hours of Service</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Delivery Commitment</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">6+</div>
+        <div class="stat-label">Service Types</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="reveal">
+      <div class="section-label">What We Offer</div>
+      <h2 class="section-title">Our <span>Services</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <span class="service-num">01</span>
+        <span class="service-icon">🗺️</span>
+        <div class="service-name">14 District Services</div>
+        <p class="service-desc">Comprehensive coverage across 14 districts, ensuring your deliveries reach every corner of the region seamlessly.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <span class="service-num">02</span>
+        <span class="service-icon">📦</span>
+        <div class="service-name">Daily Collection</div>
+        <p class="service-desc">Scheduled daily pickups at your doorstep, keeping your deliveries moving without any hassle or delays.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <span class="service-num">03</span>
+        <span class="service-icon">🕐</span>
+        <div class="service-name">24 Hours Service</div>
+        <p class="service-desc">Round-the-clock operations to handle urgent deliveries any time of day or night, 365 days a year.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <span class="service-num">04</span>
+        <span class="service-icon">🚚</span>
+        <div class="service-name">Courier Services</div>
+        <p class="service-desc">Fast and secure courier solutions for documents, parcels, and packages with real-time tracking support.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <span class="service-num">05</span>
+        <span class="service-icon">💻</span>
+        <div class="service-name">Online Booking</div>
+        <p class="service-desc">Book your deliveries instantly through our digital platform — quick, easy, and available from anywhere.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <span class="service-num">06</span>
+        <span class="service-icon">📝</span>
+        <div class="service-name">Offline Booking</div>
+        <p class="service-desc">Prefer a personal touch? Walk in or call us for offline bookings handled by our friendly support team.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="contact-wrap">
+    <!-- Contact Info -->
+    <div class="reveal">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Contact <span>Us</span></h2>
+      <div class="section-divider"></div>
+
+      <div class="contact-info-item">
+        <div class="contact-icon">📧</div>
+        <div>
+          <div class="contact-detail-label">Email Address</div>
+          <div class="contact-detail-value">
+            <a href="mailto:mrkagency@gmail.com">mrkagency@gmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-detail-label">Phone Number</div>
+          <div class="contact-detail-value">
+            <a href="tel:+916383004145">+91 63830 04145</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-detail-label">Working Hours</div>
+          <div class="contact-detail-value">24 Hours / 7 Days a Week</div>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <div class="contact-icon">🗺️</div>
+        <div>
+          <div class="contact-detail-label">Coverage</div>
+          <div class="contact-detail-value">14 Districts, Tamil Nadu</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq-section reveal">
+      <div class="section-label">FAQ</div>
+      <h2 class="section-title">Frequently <span>Asked</span></h2>
+      <div class="section-divider"></div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Which districts do you serve?
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">We provide delivery services across 14 districts in Tamil Nadu. Contact us directly to confirm coverage in your specific area.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How can I book a pickup?
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">You can book a pickup online through our booking system or call us at +91 63830 04145. We also accept walk-in offline bookings at our office.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Are you available on weekends and holidays?
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">Yes! MRK Agency operates 24 hours a day, 7 days a week, including all public holidays. Your deliveries never have to wait.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          What items can I send via courier?
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">We handle documents, parcels, and general packages. For specific queries about item types and restrictions, please reach out to our team.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How do I track my delivery?
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">Once your booking is confirmed, our team will provide you with updates. For live status, call us at +91 63830 04145 or email mrkagency@gmail.com.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">
+    <svg width="36" height="36" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="40,4 76,14 76,66 40,76 4,66 4,14" fill="none" stroke="#C9A84C" stroke-width="2.5"/>
+      <text x="40" y="52" font-family="'Bebas Neue',sans-serif" font-size="26" fill="#C9A84C" text-anchor="middle" letter-spacing="2">MRK</text>
+    </svg>
+    <span style="font-family:'Bebas Neue',sans-serif; letter-spacing:3px; color:#C9A84C; font-size:18px;">MRK Agency</span>
+  </div>
+  <span class="footer-copy">© 2025 MRK Agency. All Rights Reserved.</span>
+  <ul class="footer-nav">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+  // FAQ toggle
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const toggle = btn.querySelector('.faq-toggle');
+    const isOpen = answer.classList.contains('open');
+
+    document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+    document.querySelectorAll('.faq-toggle').forEach(t => t.classList.remove('open'));
+
+    if (!isOpen) {
+      answer.classList.add('open');
+      toggle.classList.add('open');
+    }
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
